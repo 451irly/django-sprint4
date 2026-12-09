@@ -1,0 +1,11 @@
+{% if post.category %}
+  {% if post.category.is_published %}
+    <a class="text-muted" href="{% url 'blog:category_posts' post.category.slug %}">
+      {{ post.category.title }}
+    </a>
+  {% else %}
+    <span class="text-muted">{{ post.category.title }}</span>
+  {% endif %}
+{% else %}
+  <span class="text-muted">Без категории</span>
+{% endif %}

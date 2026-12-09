@@ -48,23 +48,39 @@
           {% if user.is_authenticated %}
 
             <li class="nav-item">
-              <a class="btn btn-outline-primary" href="{% url 'blog:create_post' %}">
-                Написать пост
-              </a>
-            </li>
+              <div class="btn-group" role="group" aria-label="Управление аккаунтом">
 
-            <li class="nav-item">
-              <a class="btn btn-outline-primary" href="{% url 'blog:profile' user.username %}">
-                {{ user.username }}
-              </a>
-            </li>
+                <a
+                  class="btn btn-outline-primary {% if view_name == 'blog:create_post' %}active{% endif %}"
+                  href="{% url 'blog:create_post' %}"
+                >
+                  Написать пост
+                </a>
 
-            <li class="nav-item">
-              <form method="post" action="{% url 'logout' %}" class="m-0">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-outline-primary">
+                <a
+                  class="btn btn-outline-primary {% if view_name == 'blog:profile' %}active{% endif %}"
+                  href="{% url 'blog:profile' user.username %}"
+                >
+                  {{ user.username }}
+                </a>
+
+                <button
+                  type="submit"
+                  form="logout-form"
+                  class="btn btn-outline-primary"
+                >
                   Выйти
                 </button>
+
+              </div>
+
+              <form
+                id="logout-form"
+                method="post"
+                action="{% url 'logout' %}"
+                class="d-none"
+              >
+                {% csrf_token %}
               </form>
             </li>
 
@@ -72,12 +88,21 @@
 
             <li class="nav-item">
               <div class="btn-group" role="group" aria-label="Авторизация">
-                <a class="btn btn-outline-primary" href="{% url 'login' %}">
-                 Войти
+
+                <a
+                  class="btn btn-outline-primary {% if view_name == 'login' %}active{% endif %}"
+                  href="{% url 'login' %}"
+                >
+                  Войти
                 </a>
-                <a class="btn btn-outline-primary" href="{% url 'registration' %}">
-                 Регистрация
+
+                <a
+                  class="btn btn-outline-primary {% if view_name == 'registration' %}active{% endif %}"
+                  href="{% url 'registration' %}"
+                >
+                  Регистрация
                 </a>
+
               </div>
             </li>
 
